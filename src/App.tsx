@@ -7,7 +7,9 @@ import SearchBar from "./components/SearchBar";
 
 export default function App() {
   const dispatch = useAppDispatch();
-  const { items, loading, error } = useAppSelector((state) => state.movies);
+  const { items, loading, error, query } = useAppSelector(
+    (state) => state.movies,
+  );
   const favorites = useAppSelector((state) => state.favorites.items);
   const favoriteIds = new Set(favorites.map((m) => m.id));
 
@@ -28,6 +30,9 @@ export default function App() {
           <p role="alert" className="text-red-400">
             {error}
           </p>
+        )}
+        {!loading && !error && items.length === 0 && (
+          <p className="text-slate-400">No movies found for {query}</p>
         )}
         {!loading && !error && (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
