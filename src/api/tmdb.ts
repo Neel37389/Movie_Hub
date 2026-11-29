@@ -9,3 +9,12 @@ export async function fetchPopularMovies(): Promise<Movie[]> {
   const data = await res.json();
   return data.results;
 }
+
+export async function searchMovies(query: string): Promise<Movie[]> {
+  const res = await fetch(
+    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`,
+  );
+  if (!res.ok) throw new Error("Failed to search movies");
+  const data = await res.json();
+  return data.results;
+}

@@ -6,12 +6,14 @@ interface MovieState {
   items: Movie[];
   loading: boolean;
   error: string | null;
+  query: string;
 }
 
 const initialState: MovieState = {
   items: [],
   loading: false,
   error: null,
+  query: "",
 };
 
 const moviesSlice = createSlice({
@@ -21,6 +23,11 @@ const moviesSlice = createSlice({
     fetchMoviesRequested(state) {
       state.loading = true;
       state.error = null;
+    },
+    searchMoviesRequested(state, action: PayloadAction<string>) {
+      state.loading = true;
+      state.error = null;
+      state.query = action.payload;
     },
     fetchMoviesSuccess(state, action: PayloadAction<Movie[]>) {
       state.loading = false;
@@ -33,6 +40,10 @@ const moviesSlice = createSlice({
   },
 });
 
-export const { fetchMoviesRequested, fetchMoviesSuccess, fetchMoviesFailure } =
-  moviesSlice.actions;
+export const {
+  fetchMoviesRequested,
+  fetchMoviesSuccess,
+  fetchMoviesFailure,
+  searchMoviesRequested,
+} = moviesSlice.actions;
 export default moviesSlice.reducer;
