@@ -6,3 +6,9 @@ export interface Movie {
   vote_average: number;
   overview: string;
 }
+
+export interface MovieDetails extends Movie {
+  genres: { id: number; name: string }[];
+  runtime: number | null;
+  tagline: string;
+}
