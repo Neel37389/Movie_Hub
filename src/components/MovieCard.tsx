@@ -1,4 +1,5 @@
 import type { Movie } from "../types/movie";
+import { Link } from "react-router-dom";
 
 const IMG_URL = "https://image.tmdb.org/t/p/w300";
 
@@ -12,23 +13,27 @@ export default function MovieCard({ movie, isFavorite, onToggle }: Props) {
   const year = movie.release_date?.slice(0, 4);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-ld bg-slate-800 shadow">
-      {movie.poster_path ? (
-        <img
-          src={`${IMG_URL}${movie.poster_path}`}
-          alt={`${movie.title} poster`}
-          className="aspect-[2/3] w-full object-cover"
-          loading="lazy"
-        />
-      ) : (
-        <div className="flex aspect-[2/3] w-full items-center justify-center bg-slate-700 text-sm text-slate-300">
-          No image
-        </div>
-      )}
-      <div className="flex flex-1 flec-col gap-2 p-3">
-        <h2 className="line-clamp-2 text-sm font-semibold text-white">
-          {movie.title}
-        </h2>
+    <article className="flex flex-col overflow-hidden rounded-lg bg-slate-800 shadow">
+      <Link to={`/movie/${movie.id}`}>
+        {movie.poster_path ? (
+          <img
+            src={`${IMG_URL}${movie.poster_path}`}
+            alt={`${movie.title} poster`}
+            className="aspect-[2/3] w-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex aspect-[2/3] w-full items-center justify-center bg-slate-700 text-sm text-slate-300">
+            No image
+          </div>
+        )}
+      </Link>
+      <div className="flex flex-1 flex-col gap-2 p-3">
+        <Link to={`/movie/${movie.id}`}>
+          <h2 className="line-clamp-2 text-sm font-semibold text-white">
+            {movie.title}
+          </h2>
+        </Link>
         <p className="text-xs text-slate-400">
           {" "}
           {year} - ⭐ {movie.vote_average.toFixed(1)}
